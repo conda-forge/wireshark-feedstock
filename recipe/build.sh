@@ -25,7 +25,14 @@ fi
 mkdir -p "${PREFIX}/Menu"
 cp "${RECIPE_DIR}/menu.json" "${PREFIX}/Menu/wireshark_menu.json"
 if [[ "${target_platform}" == osx-* ]]; then
-    cp "${SRC_DIR}/packaging/macosx/Wireshark.icns" "${PREFIX}/Menu/wireshark.icns"
+    # Wireshark 5.0 no longer ships packaging/macosx/Wireshark.icns, so build one from the PNG.
+    iconset="${SRC_DIR}/wireshark.iconset"
+    mkdir -p "${iconset}"
+    for size in 16 32 128 256; do
+        sips -z "${size}" "${size}" "${SRC_DIR}/resources/icons/wsicon256.png" \
+            --out "${iconset}/icon_${size}x${size}.png"
+    done
+    iconutil -c icns "${iconset}" -o "${PREFIX}/Menu/wireshark.icns"
 else
     cp "${SRC_DIR}/resources/icons/wsicon256.png" "${PREFIX}/Menu/wireshark.png"
 fi
