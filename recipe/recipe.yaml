@@ -1,5 +1,5 @@
 context:
-  version: "5.0.0"
+  version: "5.0.1"
 
 package:
   name: wireshark
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://gitlab.com/wireshark/wireshark/-/archive/v${{ version }}/wireshark-v${{ version }}.tar.gz
-  sha256: 84901574b26c83b4dcad3c2647731ed46526c299b8ed155ef47e7cd7cf6aaceb
+  sha256: 9b755f83d6d24f4be08aec195db66d5b4d3edc3f1e4e4615f942cdfc28453b8b
 
 build:
   number: 0
